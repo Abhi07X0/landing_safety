@@ -1,0 +1,22 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment files
+.env
+.venv
+venv/
+ENV/
+
+# IDE files
+.idea/
+.vscode/
+
+# Local task/testing logs
+*.log
+index_pre_443.html
+style_pre_443.css
+reconstructed_*
+clean_*
+step_*

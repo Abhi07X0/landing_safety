@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🛫✈️🛬 Flight Safety Predictor</title>
+  <link rel="stylesheet" href="static/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="particles"></div>
+  <div class="container">
+    <header class="header">
+      <div class="logo-icon">✈️</div>
+      <h1 class="title">
+        <span class="title-line1">Flight Safety</span>
+        <span class="title-line2">Predictor</span>
+      </h1>
+      <p class="subtitle">Takeoff & Landing Risk Assessment</p>
+    </header>
+
+    <!-- TAKEOFF SELECTOR -->
+    <div class="selector-card">
+      <div class="selector-header"><span class="selector-icon">🛫</span><h3>Departure Airport</h3></div>
+      <div class="selector-body">
+        <select id="takeoffCity" class="city-dropdown"><option value="">🌍 City</option></select>
+        <select id="takeoffAirport" class="city-dropdown" disabled><option value="">🛫 Airport</option></select>
+      </div>
+    </div>
+
+    <!-- LANDING SELECTOR -->
+    <div class="selector-card">
+      <div class="selector-header"><span class="selector-icon">🛬</span><h3>Arrival Airport</h3></div>
+      <div class="selector-body">
+        <select id="landingCity" class="city-dropdown"><option value="">🌍 City</option></select>
+        <select id="landingAirport" class="city-dropdown" disabled><option value="">🛬 Airport</option></select>
+      </div>
+    </div>
+
+    <!-- AIRCRAFT PROFILE SELECTOR -->
+    <div class="selector-card plane-card">
+      <div class="selector-header"><span class="selector-icon">✈️</span><h3>Aircraft Profile</h3></div>
+      <div class="selector-body">
+        <select id="aircraftType" class="city-dropdown" style="width: 100%;">
+          <option value="B737">Boeing 737 (Recommended)</option>
+          <option value="C172">Cessna 172 (Light plane)</option>
+          <option value="A380">Airbus A380 (Heavy widebody)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- TIME OFFSET SELECTOR -->
+    <div class="selector-card time-card">
+      <div class="selector-header"><span class="selector-icon">⏰</span><h3>Planned Arrival Time</h3></div>
+      <div class="selector-body">
+        <select id="arrivalTimeOffset" class="city-dropdown" style="width: 100%;">
+          <option value="0">Current (Live METAR)</option>
+          <option value="2">In 2 Hours (TAF Forecast)</option>
+          <option value="6">In 6 Hours (TAF Forecast)</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="analyzeBtn" class="analyze-btn" disabled>
+      <span>Analyze Safety Risks</span><span>🔍</span>
+    </button>
+
+    <div id="loadingSpinner" class="loading-spinner hidden"><div class="spinner"></div><p>Fetching live weather data...</p></div>
+
+    <div id="dashboard" class="dashboard hidden">
+      <!-- TAKEOFF RESULTS -->
+      <div class="result-section">
+        <h2 class="section-title takeoff-title">🛫 TAKEOFF RISK</h2>
+        <div class="airport-info"><h3 id="takeoffName"></h3><div class="metar-box"><span class="metar-label">📡 METAR/TAF:</span><span id="takeoffMetar" class="metar-text"></span></div><div class="runway-dial-container" id="takeoffDialContainer"></div></div>
+        <div class="risk-gauge-card"><div class="gauge-container"><svg viewBox="0 0 200 120" class="gauge-svg"><defs><linearGradient id="gaugeGradTakeoff" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#10b981"/><stop offset="30%" style="stop-color:#f59e0b"/><stop offset="60%" style="stop-color:#f97316"/><stop offset="100%" style="stop-color:#ef4444"/></linearGradient></defs><path d="M 20 110 A 80 80 0 0 1 180 110" fill="none" stroke="#2d3748" stroke-width="14" stroke-linecap="round"/><path id="takeoffGauge" d="M 20 110 A 80 80 0 0 1 20 110" fill="none" stroke="url(#gaugeGradTakeoff)" stroke-width="14" stroke-linecap="round"/><text x="100" y="88" text-anchor="middle" class="gauge-percent" id="takeoffPercent">0%</text><text x="100" y="108" text-anchor="middle" class="gauge-label-text" id="takeoffCat">--</text></svg></div></div>
+        <div class="factors-card"><div id="takeoffFactors" class="factor-list"></div></div>
+        <div class="icao-card"><div class="table-wrapper"><table id="takeoffTable"></table></div></div>
+      </div>
+
+      <!-- LANDING RESULTS -->
+      <div class="result-section">
+        <h2 class="section-title landing-title">🛬 LANDING RISK</h2>
+        <div class="airport-info"><h3 id="landingName"></h3><div class="metar-box"><span class="metar-label">📡 METAR/TAF:</span><span id="landingMetar" class="metar-text"></span></div><div class="runway-dial-container" id="landingDialContainer"></div></div>
+        <div class="risk-gauge-card"><div class="gauge-container"><svg viewBox="0 0 200 120" class="gauge-svg"><defs><linearGradient id="gaugeGradLanding" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#10b981"/><stop offset="30%" style="stop-color:#f59e0b"/><stop offset="60%" style="stop-color:#f97316"/><stop offset="100%" style="stop-color:#ef4444"/></linearGradient></defs><path d="M 20 110 A 80 80 0 0 1 180 110" fill="none" stroke="#2d3748" stroke-width="14" stroke-linecap="round"/><path id="landingGauge" d="M 20 110 A 80 80 0 0 1 20 110" fill="none" stroke="url(#gaugeGradLanding)" stroke-width="14" stroke-linecap="round"/><text x="100" y="88" text-anchor="middle" class="gauge-percent" id="landingPercent">0%</text><text x="100" y="108" text-anchor="middle" class="gauge-label-text" id="landingCat">--</text></svg></div></div>
+        <div class="factors-card"><div id="landingFactors" class="factor-list"></div></div>
+        <div class="icao-card"><div class="table-wrapper"><table id="landingTable"></table></div></div>
+      </div>
+
+      <!-- WEATHER SANDBOX MODE -->
+      <div class="selector-card sandbox-card" style="grid-column: span 2; margin-bottom: 0;">
+        <div class="selector-header" style="justify-content: space-between; width: 100%; display: flex;">
+          <div style="display: flex; align-items: center; gap: 0.8rem;">
+            <span class="selector-icon">🛠️</span>
+            <h3 style="margin: 0;">Weather Sandbox Mode</h3>
+          </div>
+          <label class="switch" style="position: relative; display: inline-block; width: 44px; height: 24px;">
+            <input type="checkbox" id="sandboxToggle" style="opacity: 0; width: 0; height: 0;">
+            <span class="toggle-slider round"></span>
+          </label>
+        </div>
+        
+        <div id="sandboxControls" class="sandbox-controls-panel hidden" style="margin-top: 1.5rem;">
+          <div class="sandbox-tabs" style="display: flex; gap: 10px; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px;">
+            <button class="sandbox-tab-btn active" id="tabTakeoffBtn">🛫 Takeoff Weather</button>
+            <button class="sandbox-tab-btn" id="tabLandingBtn">🛬 Landing Weather</button>
+          </div>
+          
+          <!-- TAKEOFF TAB -->
+          <div id="sandboxTakeoffTab" class="sandbox-tab-content">
+            <div class="sandbox-grid">
+              <div class="sandbox-item">
+                <label>Wind Speed: <span id="valTWindSpeed">10</span> kt</label>
+                <input type="range" id="sliderTWindSpeed" min="0" max="60" value="10" class="sandbox-slider">
+              </div>
+              <div class="sandbox-item">
+                <label>Wind Gust: <span id="valTWindGust">10</span> kt</label>
+                <input type="range" id="sliderTWindGust" min="0" max="80" value="10" class="sandbox-slider">
+              </div>
+              <div class="sandbox-item">
+                <label>Wind Direction: <span id="valTWindDir">280</span>°</label>
+                <input type="range" id="sliderTWindDir" min="0" max="360" value="280" class="sandbox-slider">
+              </div>
+              <div class="sandbox-item">
+                <label>Visibility: <span id="valTVis">6.0</span> km</label>
+                <input type="range" id="sliderTVis" min="0.1" max="10.0" step="0.1" value="6.0" class="sandbox-slider">
+              </div>
+              <div class="sandbox-item">
+                <label>Ceiling Base: <span id="valTCeil">5000</span> ft</label>
+                <input type="range" id="sliderTCeil" min="200" max="10000" step="100" value="5000" class="sandbox-slider">
+              </div>
+              <div class="sandbox-item full-width" style="grid-column: span 2;">
+                <label>Weather Condition</label>
+                <select id="selectTWeather" class="city-dropdown" style="margin-top: 5px; width: 100%;">
+                  <option value="CLR">Clear</option>
+                  <option value="RA">Rain (RA)</option>
+                  <option value="SN">Snow (SN)</option>
+                  <option value="TSRA,BR">Thunderstorm (TSRA)</option>
+                  <option value="FG,BR">Fog (FG)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <!-- LANDING TAB -->
+          <div id="sandboxLandingTab" class="sandbox-tab-content hidden">
+            <div class="sandbox-grid">
+              <div class="sandbox-item">
+                <label>Wind Speed: <span id="valLWindSpeed">10</span> kt</label>
+                <input type="range" id="sliderLWindSpeed" min="0" max="60" value="10" class="sandbox-slider">
+              </div>
+              <div class="sandbox-item">
+                <label>Wind Gust: <span id="valLWindGust">10</span> kt</label>
+                <input type="range" id="sliderLWindGust" min="0" max="80" value="10" class="sandbox-slider">
+              </div>
+              <div class="sandbox-item">
+                <label>Wind Direction: <span id="valLWindDir">270</span>°</label>
+                <input type="range" id="sliderLWindDir" min="0" max="360" value="270" class="sandbox-slider">
+              </div>
+              <div class="sandbox-item">
+                <label>Visibility: <span id="valLVis">6.0</span> km</label>
+                <input type="range" id="sliderLVis" min="0.1" max="10.0" step="0.1" value="6.0" class="sandbox-slider">
+              </div>
+              <div class="sandbox-item">
+                <label>Ceiling Base: <span id="valLCeil">5000</span> ft</label>
+                <input type="range" id="sliderLCeil" min="200" max="10000" step="100" value="5000" class="sandbox-slider">
+              </div>
+              <div class="sandbox-item full-width" style="grid-column: span 2;">
+                <label>Weather Condition</label>
+                <select id="selectLWeather" class="city-dropdown" style="margin-top: 5px; width: 100%;">
+                  <option value="CLR">Clear</option>
+                  <option value="RA">Rain (RA)</option>
+                  <option value="SN">Snow (SN)</option>
+                  <option value="TSRA,BR">Thunderstorm (TSRA)</option>
+                  <option value="FG,BR">Fog (FG)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULATION -->
+      <div class="sim-card">
+        <h3>🎮 Flight Simulation</h3>
+        <canvas id="simCanvas" width="750" height="400"></canvas>
+        <div class="flight-phase-bar" id="flightPhaseBar">
+          <div class="phase-step active" id="phase-takeoff">TAKEOFF</div>
+          <div class="phase-step-arrow">→</div>
+          <div class="phase-step" id="phase-climb">CLIMB</div>
+          <div class="phase-step-arrow">→</div>
+          <div class="phase-step" id="phase-cruise">CRUISE</div>
+          <div class="phase-step-arrow">→</div>
+          <div class="phase-step" id="phase-descent">DESCENT</div>
+          <div class="phase-step-arrow">→</div>
+          <div class="phase-step" id="phase-approach">APPROACH</div>
+          <div class="phase-step-arrow">→</div>
+          <div class="phase-step" id="phase-flare">FLARE</div>
+          <div class="phase-step-arrow">→</div>
+          <div class="phase-step" id="phase-rollout">ROLLOUT</div>
+        </div>
+        <div class="sim-controls">
+          <button id="runSimBtn" class="sim-btn">▶ Run Full Flight Simulation</button>
+          <span id="simResult" class="sim-result-text">Awaiting data...</span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer"><p>Powered by AVWX REST API | ICAO Standards Compliant</p></footer>
+  </div>
+  <script src="static/script.js"></script>
+</body>
+</html>

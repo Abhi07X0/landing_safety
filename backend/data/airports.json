@@ -1,0 +1,17 @@
+[
+  {"icao": "VIDP", "name": "Indira Gandhi International Airport", "city": "Delhi", "country": "India", "lat": 28.5665, "lon": 77.1031, "runways": [{"ident": "28", "length_ft": 12500, "heading": 280}]},
+  {"icao": "VABB", "name": "Chhatrapati Shivaji Maharaj International Airport", "city": "Mumbai", "country": "India", "lat": 19.0887, "lon": 72.8679, "runways": [{"ident": "27", "length_ft": 11302, "heading": 270}]},
+  {"icao": "VOBL", "name": "Kempegowda International Airport", "city": "Bangalore", "country": "India", "lat": 13.1986, "lon": 77.7066, "runways": [{"ident": "09R", "length_ft": 13123, "heading": 90}]},
+  {"icao": "VOMM", "name": "Chennai International Airport", "city": "Chennai", "country": "India", "lat": 12.9944, "lon": 80.1805, "runways": [{"ident": "07", "length_ft": 12001, "heading": 70}]},
+  {"icao": "VECC", "name": "Netaji Subhas Chandra Bose International Airport", "city": "Kolkata", "country": "India", "lat": 22.6547, "lon": 88.4467, "runways": [{"ident": "01R", "length_ft": 11900, "heading": 10}]},
+  {"icao": "VAAH", "name": "Sardar Vallabhbhai Patel International Airport", "city": "Ahmedabad", "country": "India", "lat": 23.0772, "lon": 72.6347, "runways": [{"ident": "23", "length_ft": 11500, "heading": 230}]},
+  {"icao": "VIJP", "name": "Jaipur International Airport", "city": "Jaipur", "country": "India", "lat": 26.8242, "lon": 75.8122, "runways": [{"ident": "27", "length_ft": 11500, "heading": 270}]},
+  {"icao": "VOGO", "name": "Dabolim Airport", "city": "Goa", "country": "India", "lat": 15.3808, "lon": 73.8314, "runways": [{"ident": "26", "length_ft": 11345, "heading": 260}]},
+  {"icao": "KJFK", "name": "John F Kennedy International Airport", "city": "New York", "country": "United States", "lat": 40.6413, "lon": -73.7781, "runways": [{"ident": "31L", "length_ft": 14511, "heading": 310}]},
+  {"icao": "EGLL", "name": "London Heathrow Airport", "city": "London", "country": "United Kingdom", "lat": 51.4700, "lon": -0.4543, "runways": [{"ident": "27L", "length_ft": 12001, "heading": 270}]},
+  {"icao": "OMDB", "name": "Dubai International Airport", "city": "Dubai", "country": "UAE", "lat": 25.2532, "lon": 55.3657, "runways": [{"ident": "30R", "length_ft": 13124, "heading": 300}]},
+  {"icao": "WSSS", "name": "Singapore Changi Airport", "city": "Singapore", "country": "Singapore", "lat": 1.3644, "lon": 103.9915, "runways": [{"ident": "02C", "length_ft": 13123, "heading": 23}]},
+  {"icao": "YSSY", "name": "Sydney Kingsford Smith Airport", "city": "Sydney", "country": "Australia", "lat": -33.9399, "lon": 151.1753, "runways": [{"ident": "34L", "length_ft": 12801, "heading": 348}]},
+  {"icao": "RJTT", "name": "Tokyo Haneda Airport", "city": "Tokyo", "country": "Japan", "lat": 35.5494, "lon": 139.7798, "runways": [{"ident": "34R", "length_ft": 11811, "heading": 340}]},
+  {"icao": "LFPG", "name": "Charles de Gaulle Airport", "city": "Paris", "country": "France", "lat": 49.0097, "lon": 2.5479, "runways": [{"ident": "27R", "length_ft": 13780, "heading": 270}]}
+]
